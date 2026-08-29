@@ -154,7 +154,7 @@
     </text>
 
     <text x="110" y="174" fill="#00ff41">
-      <tspan fill="#2a5a2a">▸ school    </tspan><tspan fill="#00ffaa">AIS · 10th grade · 2027</tspan>
+      <tspan fill="#2a5a2a">▸ school    </tspan><tspan fill="#00ffaa">AIS · 11th grade · 2027</tspan>
       <animate attributeName="opacity" values="0;0;0;0;1;1" keyTimes="0;0.2;0.3;0.4;0.5;1" dur="4s" fill="freeze"/>
     </text>
 
