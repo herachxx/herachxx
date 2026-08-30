@@ -73,15 +73,7 @@
 
 <div align="center">
 
-<img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=herachxx&layout=compact&theme=chartreuse-dark&hide_border=true&bg_color=0D1117&title_color=00FF41&text_color=aaffaa&langs_count=8"/>
-&nbsp;
 <img height="175" src="https://streak-stats.demolab.com?user=herachxx&theme=matrix&hide_border=true&background=0D1117&ring=00FF41&fire=ffffff&currStreakNum=ffffff&sideNums=ffffff&sideLabels=ffffff&dates=ffffff"/>
-
-</div>
-
-<div align="center">
-
-[![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=herachxx&bg_color=0D1117&color=00FF41&line=00FF41&point=00ff99&area_color=001a08&area=true&hide_border=true&custom_title=herachxx%20%2F%2F%20commit%20activity)](https://github.com/ashutosh00710/github-readme-activity-graph)
 
 </div>
 
