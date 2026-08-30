@@ -1,243 +1,189 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" preserveAspectRatio="xMidYMid meet" font-family="'Courier New',ui-monospace,monospace">
+  <title>herachxx — NIGHT SHIFT security console</title>
+  <desc>An original after-hours security-camera HUD: CRT scanlines, camera-feed tiles, a REC dot, a NIGHT counter and a draining POWER meter, in a teal / purple / amber analog-horror palette. CTF player and ethical hacker in training, Aktobe, Kazakhstan.</desc>
+
   <defs>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="glow-sm">
-      <feGaussianBlur stdDeviation="1.2" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <pattern id="grid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00ff4114" stroke-width="0.6"/>
+    <radialGradient id="vig" cx="30%" cy="30%" r="90%">
+      <stop offset="0%" stop-color="#b25cff" stop-opacity="0.16"/>
+      <stop offset="45%" stop-color="#0c0a14" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.55"/>
+    </radialGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#37e0cf" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#37e0cf" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#37e0cf" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mask-glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#37e0cf"/>
+      <stop offset="100%" stop-color="#b25cff"/>
+    </linearGradient>
+    <pattern id="scan" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect width="3" height="1" fill="#37e0cf" opacity="0.06"/>
     </pattern>
-    <linearGradient id="fadeL" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0a0e17"/>
-      <stop offset="18%" stop-color="#0a0e1700"/>
-    </linearGradient>
-    <linearGradient id="fadeR" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="82%" stop-color="#0a0e1700"/>
-      <stop offset="100%" stop-color="#0a0e17"/>
-    </linearGradient>
-    <clipPath id="clip"><rect width="860" height="300"/></clipPath>
-    <clipPath id="content-clip"><rect x="100" y="0" width="660" height="300"/></clipPath>
+    <filter id="soft"><feGaussianBlur stdDeviation="2.4"/></filter>
+    <filter id="bloom" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="static"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" stitchTiles="stitch" result="n">
+        <animate attributeName="seed" values="1;7;3;9;2;6" dur="0.45s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.15  0 0 0 0 0.55  0 0 0 0 0.52  0 0 0 0.55 0"/>
+    </filter>
+    <clipPath id="clip05"><rect x="724" y="190" width="214" height="102" rx="4"/></clipPath>
+    <clipPath id="clip04"><rect x="950" y="76" width="222" height="102" rx="4"/></clipPath>
+    <clipPath id="bezel"><rect x="10" y="10" width="1180" height="360" rx="14"/></clipPath>
   </defs>
 
-  <!-- BG -->
-  <rect width="860" height="300" fill="#0a0e17"/>
-  <rect width="860" height="300" fill="url(#grid)"/>
+  <!-- ===== BACKDROP ===== -->
+  <rect width="1200" height="380" fill="#0c0a14"/>
+  <rect x="10" y="10" width="1180" height="360" rx="14" fill="#16121f"/>
+  <rect width="1200" height="380" fill="url(#vig)"/>
 
-  <!-- MATRIX RAIN COLUMNS -->
-  <g clip-path="url(#clip)" font-family="'Courier New',Courier,monospace" font-size="11" fill="#00ff41">
+  <g clip-path="url(#bezel)">
+    <!-- scanlines + slow scan sweep -->
+    <rect x="10" y="10" width="1180" height="360" fill="url(#scan)"/>
+    <rect x="10" y="0" width="1180" height="120" fill="url(#sweep)">
+      <animateTransform attributeName="transform" type="translate" values="0,-130;0,380" dur="6s" repeatCount="indefinite"/>
+    </rect>
 
-    <!-- col 1 -->
-    <g opacity="0.22">
-      <text x="14" y="0">1</text><text x="14" y="14">0</text><text x="14" y="28">1</text>
-      <text x="14" y="42">1</text><text x="14" y="56">0</text><text x="14" y="70">1</text>
-      <text x="14" y="84">0</text><text x="14" y="98">1</text><text x="14" y="112">1</text>
-      <animateTransform attributeName="transform" type="translate" from="0,-140" to="0,300" dur="3.1s" repeatCount="indefinite"/>
-    </g>
-    <!-- col 2 -->
-    <g opacity="0.15">
-      <text x="34" y="0">A</text><text x="34" y="14">R</text><text x="34" y="28">U</text>
-      <text x="34" y="42">Z</text><text x="34" y="56">H</text><text x="34" y="70">A</text>
-      <text x="34" y="84">N</text>
-      <animateTransform attributeName="transform" type="translate" from="0,-60" to="0,300" dur="4.2s" begin="-1.1s" repeatCount="indefinite"/>
-    </g>
-    <!-- col 3 -->
-    <g opacity="0.18">
-      <text x="54" y="0">0</text><text x="54" y="14">1</text><text x="54" y="28">0</text>
-      <text x="54" y="42">0</text><text x="54" y="56">1</text><text x="54" y="70">1</text>
-      <text x="54" y="84">0</text><text x="54" y="98">1</text>
-      <animateTransform attributeName="transform" type="translate" from="0,-90" to="0,300" dur="3.7s" begin="-0.5s" repeatCount="indefinite"/>
-    </g>
-    <!-- col 4 -->
-    <g opacity="0.12">
-      <text x="74" y="0">K</text><text x="74" y="14">A</text><text x="74" y="28">Z</text>
-      <text x="74" y="42">A</text><text x="74" y="56">K</text><text x="74" y="70">H</text>
-      <animateTransform attributeName="transform" type="translate" from="0,-200" to="0,300" dur="5s" begin="-2s" repeatCount="indefinite"/>
+    <!-- ===== TOP HUD BAR ===== -->
+    <text x="34" y="52" font-size="15" letter-spacing="3" fill="#37e0cf">NIGHT SHIFT</text>
+    <text x="150" y="52" font-size="13" letter-spacing="2" fill="#8b83a6">// SECURITY FEED</text>
+    <!-- REC cluster (top-right) -->
+    <circle cx="982" cy="47" r="6.5" fill="#ff4d5e">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="996" y="52" font-size="14" letter-spacing="2" fill="#ff4d5e">REC</text>
+    <text x="1046" y="52" font-size="14" fill="#ffb03a">12:04 AM</text>
+    <text x="1150" y="52" font-size="14" letter-spacing="2" fill="#ffb03a">NIGHT 4</text>
+    <line x1="34" y1="64" x2="1166" y2="64" stroke="#3a2a4d" stroke-width="1"/>
+
+    <!-- ===== CAM 01 — HERO TILE ===== -->
+    <g>
+      <rect x="28" y="76" width="680" height="214" rx="5" fill="#131a26" stroke="#3a2a4d"/>
+      <!-- corner brackets -->
+      <path d="M40 90 L40 76 L54 76 M696 76 L696 90 M40 276 L40 290 L54 290 M696 290 L696 276" fill="none" stroke="#37e0cf" stroke-width="2"/>
+      <text x="46" y="100" font-size="12" letter-spacing="2" fill="#8b83a6">CAM 01</text>
+      <text x="640" y="100" font-size="12" letter-spacing="1" fill="#8b83a6">// MAIN</text>
+      <!-- faint reticle -->
+      <g stroke="#37e0cf" stroke-width="1" opacity="0.22">
+        <line x1="368" y1="118" x2="368" y2="272"/><line x1="70" y1="196" x2="666" y2="196"/>
+        <circle cx="368" cy="196" r="46" fill="none"/>
+      </g>
+
+      <!-- DISPLAY WORD with chromatic aberration -->
+      <g font-size="86" font-weight="bold" letter-spacing="2">
+        <text x="60" y="205" fill="#ff4d5e" opacity="0.75">herachxx
+          <animate attributeName="dx" values="3;4;2;3;3" dur="3s" repeatCount="indefinite"/>
+        </text>
+        <text x="60" y="205" fill="#00c7f2" opacity="0.75">herachxx
+          <animate attributeName="dx" values="-3;-2;-4;-3;-3" dur="3s" repeatCount="indefinite"/>
+        </text>
+        <text x="60" y="205" fill="#37e0cf" filter="url(#bloom)">herachxx</text>
+        <!-- periodic glitch shift on the whole word -->
+        <animateTransform attributeName="transform" type="translate" values="0,0;0,0;7,0;-4,0;0,0;0,0;0,0;0,0" dur="7s" repeatCount="indefinite"/>
+      </g>
+      <text x="62" y="242" font-size="16" letter-spacing="2" fill="#d9d4e8">CTF PLAYER / ETHICAL HACKER <tspan fill="#8b83a6">— IN TRAINING</tspan></text>
+      <text x="62" y="270" font-size="14" letter-spacing="1.5" fill="#37e0cf">WEB<tspan fill="#8b83a6"> · </tspan>CRYPTO<tspan fill="#8b83a6"> · </tspan>RE<tspan fill="#8b83a6"> · </tspan>FORENSICS<tspan fill="#8b83a6"> · </tspan>PWN<tspan fill="#8b83a6"> · </tspan>MISC</text>
     </g>
 
-    <!-- col right 1 -->
-    <g opacity="0.22">
-      <text x="790" y="0">1</text><text x="790" y="14">0</text><text x="790" y="28">1</text>
-      <text x="790" y="42">0</text><text x="790" y="56">1</text><text x="790" y="70">1</text>
-      <text x="790" y="84">0</text><text x="790" y="98">1</text>
-      <animateTransform attributeName="transform" type="translate" from="0,-100" to="0,300" dur="3.4s" begin="-0.8s" repeatCount="indefinite"/>
+    <!-- ===== CAM 02 — LOCATOR ===== -->
+    <g>
+      <rect x="724" y="76" width="214" height="102" rx="4" fill="#131a26" stroke="#3a2a4d"/>
+      <path d="M736 90 L736 76 L750 76 M926 76 L926 90" fill="none" stroke="#37e0cf" stroke-width="2"/>
+      <text x="742" y="98" font-size="11" letter-spacing="2" fill="#8b83a6">CAM 02</text>
+      <text x="742" y="132" font-size="19" letter-spacing="1" fill="#d9d4e8">AKTOBE <tspan fill="#37e0cf">// KZ</tspan></text>
+      <text x="742" y="156" font-size="13" fill="#8b83a6">UTC+5 · 50.28N 57.17E</text>
+      <circle cx="905" cy="150" r="4" fill="#37e0cf"><animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/></circle>
     </g>
-    <!-- col right 2 -->
-    <g opacity="0.15">
-      <text x="810" y="0">H</text><text x="810" y="14">A</text><text x="810" y="28">C</text>
-      <text x="810" y="42">K</text><text x="810" y="56">E</text><text x="810" y="70">R</text>
-      <animateTransform attributeName="transform" type="translate" from="0,-50" to="0,300" dur="4.6s" begin="-1.8s" repeatCount="indefinite"/>
+
+    <!-- ===== CAM 04 — TRACKING / RADAR ===== -->
+    <g clip-path="url(#clip04)">
+      <rect x="950" y="76" width="222" height="102" rx="4" fill="#131a26" stroke="#3a2a4d"/>
+      <text x="962" y="98" font-size="11" letter-spacing="2" fill="#8b83a6">CAM 04</text>
+      <text x="1160" y="98" font-size="11" letter-spacing="1" fill="#ffb03a" text-anchor="end">TRACKING</text>
+      <g transform="translate(1061,140)">
+        <circle r="30" fill="none" stroke="#3a2a4d"/>
+        <circle r="18" fill="none" stroke="#3a2a4d"/>
+        <line x1="-30" y1="0" x2="30" y2="0" stroke="#3a2a4d"/>
+        <line x1="0" y1="-30" x2="0" y2="30" stroke="#3a2a4d"/>
+        <path d="M0 0 L30 0 A30 30 0 0 1 21 21 Z" fill="#37e0cf" opacity="0.28">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3.6s" repeatCount="indefinite"/>
+        </path>
+        <circle cx="12" cy="-9" r="2.6" fill="#ff4d5e"><animate attributeName="opacity" values="0;1;0" dur="3.6s" repeatCount="indefinite"/></circle>
+      </g>
     </g>
-    <!-- col right 3 -->
-    <g opacity="0.18">
-      <text x="830" y="0">0</text><text x="830" y="14">1</text><text x="830" y="28">1</text>
-      <text x="830" y="42">0</text><text x="830" y="56">1</text><text x="830" y="70">0</text>
-      <text x="830" y="84">1</text>
-      <animateTransform attributeName="transform" type="translate" from="0,-160" to="0,300" dur="3.9s" begin="-0.3s" repeatCount="indefinite"/>
+
+    <!-- ===== CAM 05 — SIGNAL LOST (static) ===== -->
+    <g clip-path="url(#clip05)">
+      <rect x="724" y="190" width="214" height="102" rx="4" fill="#131a26"/>
+      <rect x="724" y="190" width="214" height="102" filter="url(#static)" opacity="0.85"/>
+      <rect x="724" y="190" width="214" height="102" rx="4" fill="none" stroke="#3a2a4d"/>
+      <text x="742" y="212" font-size="11" letter-spacing="2" fill="#8b83a6">CAM 05</text>
+      <text x="831" y="248" font-size="17" letter-spacing="2" fill="#ff4d5e" text-anchor="middle" filter="url(#bloom)">SIGNAL LOST
+        <animate attributeName="opacity" values="1;0.15;1;0.8;1" dur="1.1s" repeatCount="indefinite"/>
+      </text>
     </g>
-    <!-- col right 4 -->
-    <g opacity="0.12">
-      <text x="850" y="0">M</text><text x="850" y="14">I</text><text x="850" y="28">T</text>
-      <text x="850" y="42">2</text><text x="850" y="56">0</text><text x="850" y="70">2</text><text x="850" y="84">7</text>
-      <animateTransform attributeName="transform" type="translate" from="0,-80" to="0,300" dur="4.8s" begin="-2.5s" repeatCount="indefinite"/>
+
+    <!-- ===== CAM 06 — MASK (original, neutral) ===== -->
+    <g>
+      <rect x="950" y="190" width="222" height="102" rx="4" fill="#131a26" stroke="#3a2a4d"/>
+      <text x="962" y="212" font-size="11" letter-spacing="2" fill="#8b83a6">CAM 06</text>
+      <g transform="translate(1061,244)">
+        <ellipse rx="60" ry="30" fill="#b25cff" opacity="0.16" filter="url(#soft)"/>
+        <g opacity="0.95">
+          <animate attributeName="opacity" values="0.65;1;0.65" dur="5s" repeatCount="indefinite"/>
+          <ellipse cx="0" cy="0" rx="27" ry="34" fill="#d9d4e8" opacity="0.14" stroke="url(#mask-glow)" stroke-width="2"/>
+          <line x1="0" y1="-34" x2="0" y2="34" stroke="#8b83a6" stroke-width="0.8" opacity="0.6"/>
+          <ellipse cx="-9" cy="-4" rx="4.5" ry="7" fill="#0c0a14"/>
+          <ellipse cx="9" cy="-4" rx="4.5" ry="7" fill="#0c0a14"/>
+        </g>
+      </g>
     </g>
+
+    <!-- ===== BOTTOM STRIP ===== -->
+    <line x1="34" y1="302" x2="1166" y2="302" stroke="#3a2a4d" stroke-width="1"/>
+    <!-- POWER meter -->
+    <text x="34" y="335" font-size="13" letter-spacing="2" fill="#8b83a6">POWER</text>
+    <g>
+      <rect x="92" y="322" width="16" height="14" fill="#ffb03a"/>
+      <rect x="111" y="322" width="16" height="14" fill="#ffb03a"/>
+      <rect x="130" y="322" width="16" height="14" fill="#ffb03a"/>
+      <rect x="149" y="322" width="16" height="14" fill="#ffb03a"/>
+      <rect x="168" y="322" width="16" height="14" fill="#ffb03a"/>
+      <rect x="187" y="322" width="16" height="14" fill="#ffb03a"/>
+      <rect x="206" y="322" width="16" height="14" fill="#ffb03a"/>
+      <rect x="225" y="322" width="16" height="14" fill="#ffb03a"><animate attributeName="fill" values="#ffb03a;#3a2a4d;#ffb03a" dur="4s" repeatCount="indefinite"/></rect>
+      <rect x="244" y="322" width="16" height="14" fill="#3a2a4d"/>
+      <rect x="263" y="322" width="16" height="14" fill="#3a2a4d"/>
+      <text x="290" y="334" font-size="12" fill="#ffb03a">78%</text>
+    </g>
+    <!-- tape reels -->
+    <g transform="translate(372,328)" stroke="#37e0cf" fill="none">
+      <g><circle r="12" opacity="0.7"/><circle r="3.5" fill="#37e0cf"/><line x1="0" y1="-11" x2="0" y2="11" opacity="0.5"/><line x1="-11" y1="0" x2="11" y2="0" opacity="0.5"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite"/></g>
+    </g>
+    <g transform="translate(410,328)" stroke="#37e0cf" fill="none">
+      <g><circle r="12" opacity="0.7"/><circle r="3.5" fill="#37e0cf"/><line x1="0" y1="-11" x2="0" y2="11" opacity="0.5"/><line x1="-11" y1="0" x2="11" y2="0" opacity="0.5"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite"/></g>
+    </g>
+    <!-- CTF hook in a reticle -->
+    <g>
+      <path d="M470 320 L462 320 L462 338 L470 338 M876 320 L884 320 L884 338 L876 338" fill="none" stroke="#37e0cf" stroke-width="1.4"/>
+      <text x="673" y="334" font-size="15" letter-spacing="1.5" fill="#37e0cf" text-anchor="middle">CAPTURE THE FLAG = CATCH THE INTRUDER</text>
+    </g>
+    <!-- now playing -->
+    <text x="1166" y="334" font-size="12" letter-spacing="1" fill="#8b83a6" text-anchor="end">now playing: Sally Face + FNAF</text>
+
+    <!-- periodic full-frame tracking glitch band -->
+    <rect x="10" y="0" width="1180" height="10" fill="#3a2a4d" opacity="0">
+      <animate attributeName="opacity" values="0;0;0;0;0;0;0.5;0;0.3;0" dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="60;60;60;60;60;60;150;150;250;250" dur="7s" repeatCount="indefinite"/>
+    </rect>
   </g>
 
-  <!-- fade edges over matrix rain -->
-  <rect width="860" height="300" fill="url(#fadeL)"/>
-  <rect width="860" height="300" fill="url(#fadeR)"/>
-
-  <!-- TOP BAR -->
-  <rect x="0" y="0" width="860" height="38" fill="#0d1520"/>
-  <rect x="0" y="37" width="860" height="1" fill="#00ff41" opacity="0.5"/>
-  <!-- macOS dots -->
-  <circle cx="20" cy="19" r="6" fill="#ff5f57"/>
-  <circle cx="40" cy="19" r="6" fill="#febc2e"/>
-  <circle cx="60" cy="19" r="6" fill="#28c840"/>
-  <!-- title -->
-  <text x="430" y="24" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="11" fill="#3a5a3a">herachxx@aktobe - bash -</text>
-  <!-- status dot -->
-  <circle cx="820" cy="19" r="4" fill="#00ff41">
-    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="830" y="24" font-family="'Courier New',Courier,monospace" font-size="10" fill="#3a5a3a">LIVE</text>
-
-  <!-- BOTTOM BAR -->
-  <rect x="0" y="262" width="860" height="1" fill="#00ff41" opacity="0.5"/>
-  <rect x="0" y="263" width="860" height="37" fill="#0d1520"/>
-  <text x="130" y="285" font-family="'Courier New',Courier,monospace" font-size="10" fill="#2a4a2a">[ CTF_PLAYER ] [ DRONE_PILOT ] [ LOCKPICKER ] [ SPEEDCUBER ]</text>
-  <text x="730" y="285" font-family="'Courier New',Courier,monospace" font-size="10" fill="#2a4a2a">v2027</text>
-
-  <!-- OUTER BORDER -->
-  <rect x="1" y="1" width="858" height="298" fill="none" stroke="#00ff41" stroke-width="1.5" opacity="0.6"/>
-
-  <!-- VERTICAL DIVIDER -->
-  <line x1="570" y1="48" x2="570" y2="252" stroke="#00ff41" stroke-width="0.8" opacity="0.35"/>
-
-  <!-- LEFT PANEL -->
-
-  <!-- prompt line: sits just below top bar -->
-  <text x="110" y="62" font-family="'Courier New',Courier,monospace" font-size="12" fill="#00ff41">┌─[<tspan fill="#00ffaa">herachxx</tspan><tspan fill="#00ff41">@aktobe</tspan>]─[~]</text>
-  <text x="110" y="78" font-family="'Courier New',Courier,monospace" font-size="12" fill="#00ff41">└─$ </text>
-
-  <!-- BIG NAME — clearly below the prompt on its own line -->
-  <text x="148" y="115" font-family="'Courier New',Courier,monospace" font-size="36" font-weight="bold" fill="#003308" filter="url(#glow)">HERACH.EXE</text>
-  <text x="148" y="115" font-family="'Courier New',Courier,monospace" font-size="36" font-weight="bold" fill="#00ff41" filter="url(#glow)">HERACH.EXE
-    <animate attributeName="x" values="148;145;151;148;148;148;148;148;148;148" dur="7s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;1;1;1;1;1;1;0.7;1;1" dur="7s" repeatCount="indefinite"/>
-  </text>
-  <!-- glitch ghost -->
-  <text x="148" y="115" font-family="'Courier New',Courier,monospace" font-size="36" font-weight="bold" fill="#ff00ff" opacity="0">HERACH.EXE
-    <animate attributeName="opacity" values="0;0;0;0;0;0;0;0.4;0;0" dur="7s" repeatCount="indefinite"/>
-    <animate attributeName="x" values="148;148;148;148;148;148;148;153;148;148" dur="7s" repeatCount="indefinite"/>
-  </text>
-
-  <!-- blinking cursor — right of name, same baseline -->
-  <rect x="420" y="83" width="3" height="34" fill="#00ff41">
-    <animate attributeName="opacity" values="1;1;1;0;0;0;1;1" dur="1.2s" repeatCount="indefinite"/>
-  </rect>
-
-  <!-- info lines — shifted down to sit below the large name -->
-  <g font-family="'Courier New',Courier,monospace" font-size="11.5" filter="url(#glow-sm)">
-
-    <text x="110" y="140" fill="#00ff41">
-      <tspan fill="#2a5a2a">▸ role      </tspan><tspan fill="#00ffaa">Ethical Hacker · NSRI Director</tspan>
-      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.1;0.2;1" dur="4s" fill="freeze"/>
-    </text>
-
-    <text x="110" y="157" fill="#00ff41">
-      <tspan fill="#2a5a2a">▸ location  </tspan><tspan fill="#00ffaa">Aktobe, Kazakhstan · UTC+5</tspan>
-      <animate attributeName="opacity" values="0;0;0;1;1" keyTimes="0;0.15;0.25;0.35;1" dur="4s" fill="freeze"/>
-    </text>
-
-    <text x="110" y="174" fill="#00ff41">
-      <tspan fill="#2a5a2a">▸ school    </tspan><tspan fill="#00ffaa">AIS · 11th grade · 2027</tspan>
-      <animate attributeName="opacity" values="0;0;0;0;1;1" keyTimes="0;0.2;0.3;0.4;0.5;1" dur="4s" fill="freeze"/>
-    </text>
-
-    <text x="110" y="191" fill="#00ff41">
-      <tspan fill="#2a5a2a">▸ weapons   </tspan><tspan fill="#00ffaa">Linux · C++ · Python</tspan>
-      <animate attributeName="opacity" values="0;0;0;0;0;1;1" keyTimes="0;0.25;0.35;0.45;0.55;0.65;1" dur="4s" fill="freeze"/>
-    </text>
-
-    <text x="110" y="208" fill="#00ff41" filter="url(#glow)">
-      <tspan fill="#2a5a2a">▸ target    </tspan><tspan fill="#00ff41">MIT · cybersecurity · 2027</tspan>
-      <animate attributeName="opacity" values="0;0;0;0;0;0;1;1" keyTimes="0;0.3;0.4;0.5;0.6;0.7;0.8;1" dur="4s" fill="freeze"/>
-    </text>
-
-    <text x="110" y="225" fill="#00ff41">
-      <tspan fill="#2a5a2a">▸ languages </tspan><tspan fill="#00ffaa">English · Russian · Kazakh</tspan>
-      <animate attributeName="opacity" values="0;0;0;0;0;0;0;1;1" keyTimes="0;0.35;0.45;0.55;0.65;0.75;0.85;0.9;1" dur="4s" fill="freeze"/>
-    </text>
-
-  </g>
-
-  <!-- RIGHT PANEL — skill bars -->
-  
-  <g font-family="'Courier New',Courier,monospace" font-size="10">
-
-    <text x="590" y="72" fill="#1a4a1a" font-size="10">// SKILL MATRIX</text>
-
-    <!-- CYBERSECURITY -->
-    <text x="590" y="92" fill="#3a7a3a">CYBERSECURITY</text>
-    <rect x="590" y="96" width="230" height="7" fill="#010f04" rx="2"/>
-    <rect x="590" y="96" height="7" fill="#00ff41" rx="2">
-      <animate attributeName="width" from="0" to="161" dur="1.8s" begin="0.4s" fill="freeze"/>
-    </rect>
-    <text x="828" y="104" fill="#00ff41" text-anchor="end" font-size="9">80%</text>
-
-    <!-- COMP PROGRAMMING -->
-    <text x="590" y="118" fill="#3a7a3a">COMPETITIVE PROGRAMMING</text>
-    <rect x="590" y="122" width="230" height="7" fill="#010f04" rx="2"/>
-    <rect x="590" y="122" height="7" fill="#00dd33" rx="2">
-      <animate attributeName="width" from="0" to="184" dur="1.8s" begin="0.7s" fill="freeze"/>
-    </rect>
-    <text x="828" y="130" fill="#00dd33" text-anchor="end" font-size="9">60%</text>
-
-    <!-- MATHEMATICS -->
-    <text x="590" y="144" fill="#3a7a3a">MATHEMATICS</text>
-    <rect x="590" y="148" width="230" height="7" fill="#010f04" rx="2"/>
-    <rect x="590" y="148" height="7" fill="#00bb22" rx="2">
-      <animate attributeName="width" from="0" to="196" dur="1.8s" begin="1s" fill="freeze"/>
-    </rect>
-    <text x="828" y="156" fill="#00bb22" text-anchor="end" font-size="9">85%</text>
-
-    <!-- DRONE OPS -->
-    <text x="590" y="170" fill="#3a7a3a">DRONE OPERATING</text>
-    <rect x="590" y="174" width="230" height="7" fill="#010f04" rx="2"/>
-    <rect x="590" y="174" height="7" fill="#009911" rx="2">
-      <animate attributeName="width" from="0" to="172" dur="1.8s" begin="1.3s" fill="freeze"/>
-    </rect>
-    <text x="828" y="182" fill="#009911" text-anchor="end" font-size="9">90%</text>
-
-    <!-- ELECTRONICS -->
-    <text x="590" y="196" fill="#3a7a3a">ELECTRONICS / HW</text>
-    <rect x="590" y="200" width="230" height="7" fill="#010f04" rx="2"/>
-    <rect x="590" y="200" height="7" fill="#007708" rx="2">
-      <animate attributeName="width" from="0" to="138" dur="1.8s" begin="1.6s" fill="freeze"/>
-    </rect>
-    <text x="828" y="208" fill="#007708" text-anchor="end" font-size="9">60%</text>
-
-    <!-- MIT GOAL -->
-    <text x="590" y="228" fill="#1a4a1a" font-size="9">// MIT ADMISSION GOAL</text>
-    <rect x="590" y="233" width="230" height="5" fill="#010f04" rx="2"/>
-    <rect x="590" y="233" height="5" fill="#00ff41" rx="2" opacity="0.9">
-      <animate attributeName="width" from="0" to="92" dur="2.5s" begin="2s" fill="freeze"/>
-      <animate attributeName="opacity" values="0.9;0.5;0.9" dur="1.8s" begin="4.5s" repeatCount="indefinite"/>
-    </rect>
-    <text x="828" y="240" fill="#00ff41" text-anchor="end" font-size="9">
-      40%
-      <animate attributeName="opacity" values="1;0.4;1" dur="1.8s" begin="4.5s" repeatCount="indefinite"/>
-    </text>
-
-  </g>
-
-  <!-- scanline overlay -->
-  <rect width="860" height="300" fill="none" opacity="0.04">
-    <animate attributeName="y" values="0;300" dur="5s" repeatCount="indefinite"/>
-  </rect>
-
+  <!-- outer bezel edge -->
+  <rect x="10.75" y="10.75" width="1178.5" height="358.5" rx="14" fill="none" stroke="#3a2a4d" stroke-width="1.5"/>
+  <rect x="11" y="11" width="1178" height="358" rx="14" fill="none" stroke="#37e0cf" stroke-width="1" opacity="0.18"/>
 </svg>
