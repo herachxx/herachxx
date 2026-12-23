@@ -28,7 +28,7 @@ are always welcome here :D</p>
 <p>found a better solution? open an issue, i'd genuinely love to see
 it.</p>
 
-<h2>stuff i've made</h2>
+<h2>stuff i've alr made</h2>
 
 <p><strong><a href="https://github.com/herachxx/the-glass-box">The Glass Box</a></strong><br/>a password manager experiment to figure out how AES, SHA-256 and key derivation actually work under the hood. not for your real passwords, pls.</p>
 
