@@ -1,16 +1,16 @@
-<h1>сәлемееет, мен аружанмын! 👋</h1>
+<h1>сәлеем, менің есімім аружан! 👋</h1>
 
 <p><a href="README.md">English</a> / <a href="README.ru.md">Русский</a> / <a href="README.kk.md">Қазақша</a></p>
 
 <p><img alt="A little pixel-art computer desk" src="assets/desk.svg"/></p>
 
-<p>мені aru (немесе herachxx) деп атай бер. Қазақстаннан келген мектеп оқушысымын 🇰🇿. мұнда көбіне киберқауіпсіздік пен linux, бірақ басқа нәрселерге де жиі қызығып кетемін. сондықтан репозиторийлерім әртүрлі :D</p>
+<p>мені ару (немесе herachxx) деп атай бер. Қазақстаннан 🇰🇿 келген мектеп оқушысымын. мұнда көбіне киберқауіпсіздік пен linux, бірақ басқа нәрселерге де жиі қызығып кетемін. сондықтан репозиторийлерім әртүрлі!</p>
 
 <p>репозиторийлерімді қарап, идеяларымды ала бер (лицензияны тексеруді ұмытпа) немесе өз идеяларыңмен бөліс. сын, ұсыныстар мен жай әңгімелерге әрқашан қуаныштымын :D</p>
 
 <h2>қазір немен айналысып жүрмін</h2>
 
-<p>бір нәрсе жасау қызық. ал оны адамдар шынымен қолданса? одан да керемет!!</p>
+<p>бір нәрсе жасау қызық. ал оны адамдар шынымен қолданса? одан да қызығырақ!!</p>
 
 <div><p><a href="https://urpaqinclusive.com/"><img align="right" alt="urpaqinclusive.com" src="assets/site-link.svg" width="155"/></a><strong>EVENTUM</strong> / Urpaq Inclusive</p><p>үш адамнан тұратын командамыз Ақтөбедегі төрт инклюзивті орталықтың желісі Urpaq Inclusive үшін сайт пен қызметкерлердің ішкі платформасын әзірлеп, қолдап жүр. команданы басқарамын және серверлер мен дерекқорлардан бастап қауіпсіздік пен әзірлеуге дейін айналысамын.</p><p>4 орталық, 60+ қызметкер, 200+ қызмет алушы</p></div>
 
@@ -68,11 +68,11 @@
 
 <p align="center"><a href="https://github.com/herachxx"><img alt="Live GitHub contribution streak" src="https://streak-stats.demolab.com?user=herachxx&amp;theme=github-dark-blue&amp;hide_border=true"/></a><br/><a href="https://github.com/herachxx"><img alt="GitHub contribution calendar" src="https://ghchart.rshah.org/79a88a/herachxx"/></a><br/><a href="https://github.com/herachxx">📅 GitHub белсенділік тарихы</a></p>
 
-<p align="center"><a href="https://committers.top/kazakhstan.html">🏆 Қазақстан рейтингі: үздік 50 <small>(2026 жылғы желтоқсан)</small></a></p>
+<p align="center"><a href="https://committers.top/kazakhstan.html">🏆 Қазақстан рейтингі #50 <small>(2026 жылғы желтоқсан)</small></a></p>
 
 <p align="right"><img align="right" alt="Pixel cat" src="assets/cat.gif" width="58"/></p>
-<h2>дос болайық</h2>
+<h2>достасайық</h2>
 
-<p>бірге бірдеңе жасағың, ойын ойнағың немесе жай сөйлескің келсе, жаза бер!! жаңа таныстықтарға әрқашан қуаныштымын XD</p>
+<p>бірге бірдеңе жасағың, ойын ойнағың немесе жай сөйлескің келсе, жаза бер!! жаңа танысуларға әрқашан қуаныштымын XD</p>
 
 <p align="center"><a href="https://www.linkedin.com/in/aruzhan-maratova/"><img alt="LinkedIn" src="assets/linkedin.svg" width="145"/></a> <a href="https://codeforces.com/profile/herachxx"><img alt="Codeforces" src="assets/codeforces.svg" width="145"/></a> <a href="https://steamcommunity.com/profiles/76561199827161128/"><img alt="Steam" src="assets/steam.svg" width="145"/></a> <a href="https://github.com/herachxx?tab=repositories"><img alt="Repositories" src="assets/repositories.svg" width="145"/></a></p>
