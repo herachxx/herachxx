@@ -45,13 +45,13 @@ statistics, locally.</p>
 
 <details open="">
 <summary>other projects</summary>
-<p><strong><a href="https://herachxx.github.io/vox-landing-page/">VOX</a></strong> — a
+<p><strong><a href="https://herachxx.github.io/vox-landing-page/">VOX</a></strong> - a
 team-built clinical voice assistant, piloted with a rehabilitation
 center; development ended in November 2026.</p>
 <p><strong><a href="https://github.com/herachxx/aral-watch">ARAL
-WATCH</a></strong> — our atmospheric monitoring CubeSat prototype, 2nd
-place at WSO 2026.</p>
-<p><strong><a href="https://speechrebuild-beta.vercel.app/welcome">SpeechRebuild</a></strong> — a speech rehabilitation platform in Kazakh and Russian.</p></details>
+WATCH</a></strong> - our atmospheric monitoring CubeSat prototype, 2nd
+place at World Space Olympiad 2026.</p>
+<p><strong><a href="https://speechrebuild-beta.vercel.app/welcome">SpeechRebuild</a></strong> - a speech rehabilitation platform in Kazakh and Russian.</p></details>
 
 <h2>tech stack</h2>
 
@@ -81,7 +81,7 @@ place at WSO 2026.</p>
 
 <p align="center"><a href="https://github.com/herachxx"><img alt="Live GitHub contribution streak" src="https://streak-stats.demolab.com?user=herachxx&amp;theme=github-dark-blue&amp;hide_border=true"/></a><br/><a href="https://github.com/herachxx"><img alt="GitHub contribution calendar" src="https://ghchart.rshah.org/79a88a/herachxx"/></a><br/><a href="https://github.com/herachxx">GitHub contribution history</a></p>
 
-<p><a href="https://committers.top/kazakhstan.html">🏆 Kazakhstan leaderboard: top #50 <small>December 2026</small></a></p>
+<p><a href="https://committers.top/kazakhstan.html">🏆 Kazakhstan leaderboard #50 <small>December 2026</small></a></p>
 
 <h2><img align="right" alt="Pixel cat" src="assets/cat.gif" width="58"/>let's be friends</h2>
 
