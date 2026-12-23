@@ -79,7 +79,7 @@ place at World Space Olympiad 2026.</p>
 
 <p align="center"><a href="https://github.com/herachxx"><img alt="Live GitHub contribution streak" src="https://streak-stats.demolab.com?user=herachxx&amp;theme=github-dark-blue&amp;hide_border=true"/></a><br/><a href="https://github.com/herachxx"><img alt="GitHub contribution calendar" src="https://ghchart.rshah.org/79a88a/herachxx"/></a><br/><a href="https://github.com/herachxx">📅 GitHub contribution history</a></p>
 
-<p align="center"><a href="https://committers.top/kazakhstan.html">🏆 Kazakhstan leaderboard: top 50 <small>(December 2026)</small></a></p>
+<p align="center"><a href="https://committers.top/kazakhstan.html">🏆 Kazakhstan leaderboard #50 <small>(December 2026)</small></a></p>
 
 <p align="right"><img align="right" alt="Pixel cat" src="assets/cat.gif" width="58"/></p>
 <h2>let's be friends</h2>
