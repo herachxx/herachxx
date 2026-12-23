@@ -51,7 +51,6 @@ center; development ended in November 2026.</p>
 <p><strong><a href="https://github.com/herachxx/aral-watch">ARAL
 WATCH</a></strong> - our atmospheric monitoring CubeSat prototype, 2nd
 place at World Space Olympiad 2026.</p>
-<p><strong><a href="https://speechrebuild-beta.vercel.app/welcome">SpeechRebuild</a></strong> - a speech rehabilitation platform in Kazakh and Russian.</p></details>
 
 <h2>tech stack</h2>
 
